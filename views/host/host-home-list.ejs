@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/home.css" />
+</head>
+
+<body>
+  <%-include('../partials/nav')%>
+    <main>
+
+      <h2>Here are our registered homes</h2>
+      <div>
+        <% homes.forEach(home=> { %>
+          <div>
+
+            <img src="<%= home.imageUrl %>" alt="home image" style="height: 200px;">
+            <div>
+              <p>
+                <%= home.houseName %>
+              </p>
+              <p>
+                <%= home.location %>
+              </p>
+              <p>Rs <%= home.price %> /night
+              </p>
+              <p>
+                <%= home.rating %>⭐
+              </p>
+              <br>
+              <button style="background-color:rgb(80, 80, 69);border-radius:4px;" type="submit" name="Book">Book</button>
+              <br><br>
+            </div>
+          </div>
+          <% }) %>
+      </div>
+    </main>
+</body>
+
+</html>

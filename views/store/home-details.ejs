@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+  <%- include('../partials/nav') %>
+
+    <div class="flex flex-col md:flex-row items-start justify-center gap-10 mt-20 px-4">
+
+      <!-- Left: Image -->
+      <div>
+        <img src="<%= home.imageUrl %>" alt="home image" class="w-96 h-96 object-cover rounded-lg shadow-md" />
+      </div>
+
+      <!-- Right: Details -->
+      <div class="text-left max-w-md">
+        <h1 class="text-3xl  font-bold mb-4">
+          <%= home.houseName %> Details
+        </h1>
+
+        <div class="mb-4">
+          <p class="font-semibold">Location</p>
+          <p class="text-gray-700">
+            <%= home.location %>
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <p class="font-semibold">Price</p>
+          <p class="text-blue-600">Rs <%= home.price %> /night</p>
+        </div>
+
+        <div class="mb-4">
+          <p class="font-semibold">Rating</p>
+          <p class="text-green-600 font-bold">⭐ <%= home.rating %>/5</p>
+        </div>
+
+        <div class="mb-6">
+          <p class="font-semibold">Description</p>
+          <p class="text-gray-800">
+            <%= home.description %>
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <%- include('../partials/favourites') %>
+            <button type="submit" name="Book" class="bg-green-600 hover:bg-green-700 text-white px-4 py-1 rounded-md">
+              Book
+            </button>
+        </div>
+      </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<header class="bg-violet-600 h-16 flex items-center text-white px-5">
+  <nav class="w-full">
+    <ul class="flex gap-6 list-none m-0 p-0">
+      <li>
+        <a href="/user/userhome"
+          class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'userhome' ? 'text-black font-bold bg-violet-500' : '' %>">
+          Home
+        </a>
+      </li>
+
+      <% if (isLogIn) { %>
+        <% if(user && user.userType==='guest' ){ %>
+          <li>
+            <a href="/user/homelist"
+              class="px-4 py-2 rounded transition  duration-300 hover:font-bold hover:text-black <%= currentPage === 'homelist' ? 'text-black font-bold bg-violet-500' : '' %>">
+              Home List
+            </a>
+          </li>
+          <li>
+            <a href="/user/bookings"
+              class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'bookings' ? 'text-black font-bold bg-violet-500' : '' %>">
+              Bookings
+            </a>
+          </li>
+          <li>
+            <a href="/user/favourites"
+              class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'favourites' ? 'text-black font-bold bg-violet-500' : '' %>">
+              Favourites
+            </a>
+          </li>
+        <% } else { %>
+          <li>
+            <a href="/host/home" class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'home' ? 'text-black font-bold bg-violet-500' : '' %>">
+                Host Home
+            </a>
+          </li>
+          <li>
+            <a href="/host/add-home" class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'add-home' ? 'text-black font-bold bg-violet-500' : '' %>">
+                Add Home
+              </a>
+            </li>
+        <% } %>
+      <% } %>
+
+      <% if (!isLogIn) { %>
+        <li>
+            <a href="/auth/signup" class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'signup' ? 'text-black font-bold bg-violet-500' : '' %>">
+                      SignUp
+            </a>
+        </li>
+        <li>
+          <a href="/auth/login" class="px-4 py-2 rounded transition duration-300 hover:font-bold hover:text-black <%= currentPage === 'login' ? 'text-black font-bold bg-violet-500' : '' %>">
+                      Login
+          </a>
+        </li>
+      <% } else { %>
+          <li class="ml-auto">
+            <form action="/auth/logout" method="post">
+              <button type="submit" class="px-4 py-2 justify-end rounded transition duration-300 bg-red-500 text-white hover:bg-red-700">
+                          Logout
+              </button>
+            </form>
+          </li>
+      <% } %>
+    </ul>
+  </nav>
+</header>

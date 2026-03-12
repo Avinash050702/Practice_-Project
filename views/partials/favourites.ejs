@@ -1,0 +1,8 @@
+<form action="/user/favourites" method="POST">
+  <% if(!user.userType==='guest' ){ %>
+    <button type="submit" class="bg-rose-300 hover:bg-rose-400 w-12 rounded px-2 py-1 text-xl transition ">
+      🤍
+    </button>
+    <input type="hidden" name="id" value="<%= home._id %>">
+</form>
+<% } %>

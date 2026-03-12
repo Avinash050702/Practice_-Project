@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- <link rel="stylesheet" href="/home.css"/> -->
+</head>
+
+<body class="bg-gray-100">
+  <%- include('../partials/nav') %>
+
+    <main class="px-4 py-6">
+      <h1 class="text-center text-2xl font-bold  mb-6">Our Home list</h1>
+
+      <div class="flex flex-wrap justify-start ml-10 gap-6">
+        <% homes.forEach(home=> { %>
+          <div class="bg-white rounded-lg shadow-md p-4 w-72">
+            <img src="<%= home.imageUrl %>" alt="home image" class="h-48 w-full object-cover rounded-md mb-3" />
+
+            <div class="space-y-1">
+              <p class="text-lg font-bold">
+                <%= home.houseName %>
+              </p>
+              <p class="text-gray-600">
+                <%= home.location %>
+              </p>
+              <p class="text-red-500 font-medium">Rs <%= home.price %> /night</p>
+              <p class="text-green-600 font-semibold">
+                <%= home.rating %> ⭐
+              </p>
+
+              <div class="mt-3 flex gap-2">
+                <a href="/user/homedetails/<%= home._id %>"
+                  class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-3 py-1 rounded-md">
+                  Details
+                </a>
+                <button type="submit" name="Book"
+                  class="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-1 rounded-md">
+                  Book
+                </button>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+      </div>
+    </main>
+</body>
+
+</html>
