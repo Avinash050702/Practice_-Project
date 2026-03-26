@@ -1,6 +1,6 @@
-import { Schema, model } from 'mongoose';
+const mongoose = require('mongoose');
 
-const userSchema = Schema({
+const userSchema = mongoose.Schema({
   userName: {
     type: String,
     require: [true, 'userName is require']
@@ -19,10 +19,10 @@ const userSchema = Schema({
     enum: ['guest', 'host']
   },
   favourites: [{
-    type: Schema.Types.ObjectId,
+    type: mongoose.Schema.Types.ObjectId,
     ref: 'Home'
   }]
 });
 
 
-export default model("User", userSchema); 
+module.exports = mongoose.model('User', userSchema);

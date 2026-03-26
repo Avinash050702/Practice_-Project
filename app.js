@@ -94,7 +94,7 @@ app.use(errorsController.pagenotfound);
 const PORT = 2305;
 
 mongoose.connect(DB_PATH).then(() => {
-  console.log('Connected to Mongo');
+  console.log('Connected to MongoDB');
   app.listen(PORT, () => {
     console.log(`Server running on PORT:${PORT}`);
   });
